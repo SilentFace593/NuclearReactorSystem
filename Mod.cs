@@ -26,6 +26,7 @@ namespace NuclearReactorSystem
             m_Setting = new Setting(this);
             m_Setting.RegisterInOptionsUI();
             GameManager.instance.localizationManager.AddSource("en-US", new LocaleEN(m_Setting));
+            GameManager.instance.localizationManager.AddSource("fr-FR", new LocaleFR(m_Setting));
 
             AssetDatabase.global.LoadSettings(nameof(NuclearReactorSystem), m_Setting, new Setting(this));
 
@@ -39,7 +40,7 @@ namespace NuclearReactorSystem
             updateSystem.UpdateAt<NuclearReactorSimulationSystem>(SystemUpdatePhase.Deserialize);
 
             // Init du buffer sur les centrales nucléaires (nouvelle partie ou mod ajouté à une save existante)
-            
+
         }
 
         public void OnDispose()

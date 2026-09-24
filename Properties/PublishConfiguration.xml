@@ -8,16 +8,23 @@
 	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
 	<!--LongDescription Value="This is a long description" /-->
 	<LongDescription>
-This is a long description
+		Chaque réacteur représente une moitié des capacités de production de la centrale. Ces derniers se dégradent avec le temps, affectant la production d’électricité. Le joueur dispose d’un bouton dans le panneau de la centrale afin de rénover l’un ou l’autre des réacteurs. Lorsqu’un réacteur est en maintenance il est alors à l’arrêt, réduisant ainsi les capacités de production, puis redémarrant à l’issu du processus. L’encart custom est repliable afin de ne pas occuper trop d’espace et rester discret.
+
+		Si un réacteur tombe à zéro il est alors détruit, le joueur peut alors le reconstruire si ses finances le permettent. Une alerte s’affiche en haut à gauche de l’écran lorsqu’un réacteur tombe à 10%.
+
+		Le mod sauvegarde l’état d’usure des réacteurs, il a été testé durant plusieurs mois et utilisé pour un usage personnel sans que des bugs aient été constaté à ce jour. Il peut être désactiver sans impact sur vos sauvegardes, naturellement je recommande de toujours faire une copie de sauvegarde par précaution.
+
+		N’étant pas développeur, et en toute transparence, ce mod à été construit à l’aide d’une IA.
+
 	</LongDescription>
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
 	<!--Screenshot, can be set multiple times-->
-	<Screenshot Value="Properties/Screenshot1.png" />
-	<Screenshot Value="Properties/Screenshot2.png" />
-	<Screenshot Value="Properties/Screenshot3.png" />
+	<Screenshot Value="Properties/Screenshot_1.png" />
+	<Screenshot Value="Properties/Screenshot_2.png" />
+	<Screenshot Value="Properties/Screenshot_3.png" />
 	<!--Tag, can be set multiple times-->
-	<Tag Value="" />
+	<Tag Value="Code Mod" />
 	<!--Link to the forum post where the mod can be discussed-->
 	<ForumLink Value="" />
 	<!--Version of the mod-->

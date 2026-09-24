@@ -1,5 +1,6 @@
 import { Component } from "react";
 import { bindValue, trigger, useValue } from "cs2/api";
+import { useLocalization } from "cs2/l10n";
 import { useState, useEffect } from "react";
 
 // État de pliage externe au composant, persiste même si le composant est remonté
@@ -50,37 +51,40 @@ class SafeBoundary extends Component<{ children: any }, { crashed: boolean }> {
   }
 }
 
-const statusLabel = (status: number) => {
-  switch (status) {
-    case 0: return "In service";
-    case 1: return "Under renovation";
-    case 2: return "Out of service";
-    default: return "?";
-  }
-};
-const ReactorCard = ({ reactor }: { reactor: ReactorInfo }) => {
+const ReactorCard = ({ reactor, t }: { reactor: ReactorInfo; t: (key: string, fallback: string) => string }) => {
   const canRenovate = reactor.status === 0;
   const canRebuild = reactor.status === 2 && reactor.canAffordRebuild;
   const isBlockedByFunds = reactor.status === 2 && !reactor.canAffordRebuild;
 
+  const statusLabel = (status: number) => {
+    switch (status) {
+      case 0: return t("NuclearReactorSystem.Panel.STATUS_RUNNING", "In service");
+      case 1: return t("NuclearReactorSystem.Panel.STATUS_RENOVATING", "Under renovation");
+      case 2: return t("NuclearReactorSystem.Panel.STATUS_DESTROYED", "Out of service");
+      default: return t("NuclearReactorSystem.Panel.STATUS_UNKNOWN", "?");
+    }
+  };
+
   const rebuildLabel = isBlockedByFunds
-    ? "Reconstruction impossible (insufficient funds)"
-    : "Rebuild";
+    ? t("NuclearReactorSystem.Panel.REBUILD_BLOCKED", "Reconstruction impossible (insufficient funds)")
+    : t("NuclearReactorSystem.Panel.REBUILD_BUTTON", "Rebuild");
+
+  const costTooltip = `${t("NuclearReactorSystem.Panel.REBUILD_COST_PREFIX", "Cost : ")}${reactor.rebuildCost.toLocaleString()} ${t("NuclearReactorSystem.Panel.CREDITS_WORD", "credits")}`;
 
   return (
     <div style={{
       background: "rgba(0,0,0,0.3)",
-      border: "1px solid rgba(255,255,255,0.2)", // bordure fine : px conservé, cf. notice
+      border: "1px solid rgba(255,255,255,0.2)",
       borderRadius: "6rem",
       padding: "10rem",
       flex: 1,
       minWidth: "140rem",
     }}>
-      <div style={{ fontSize: "15rem", fontWeight: "bold", marginBottom: "4rem", whiteSpace: "nowrap" }}>
-        Reactor&nbsp;{reactor.index + 1}
+            <div style={{ fontSize: "15rem", fontWeight: "bold", marginBottom: "4rem", whiteSpace: "nowrap" }}>
+        {`${t("NuclearReactorSystem.Panel.REACTOR_LABEL", "Reactor")}\u00A0${reactor.index + 1}`}
       </div>
-      <div style={{ fontSize: "14rem", color: "rgba(255,255,255,0.8)", marginBottom: "8rem", whiteSpace: "nowrap" }}>
-        {statusLabel(reactor.status)} — {reactor.efficiency.toFixed(0)}%
+            <div style={{ fontSize: "14rem", color: "rgba(255,255,255,0.8)", marginBottom: "8rem", whiteSpace: "nowrap" }}>
+        {`${statusLabel(reactor.status)} — ${reactor.efficiency.toFixed(0)}%`}
       </div>
       <div style={{ display: "flex", gap: "6rem", flexWrap: "wrap" }}>
         <button
@@ -98,12 +102,12 @@ const ReactorCard = ({ reactor }: { reactor: ReactorInfo }) => {
             whiteSpace: "nowrap",
           }}
         >
-          Rénover
+          {t("NuclearReactorSystem.Panel.RENOVATE_BUTTON", "Renovate")}
         </button>
         <button
           disabled={!canRebuild}
           onClick={() => trigger("nuclearReactor", "rebuild", reactor.index)}
-          title={`Cost : ${reactor.rebuildCost.toLocaleString()} credits`}
+          title={costTooltip}
           style={{
             background: reactor.status === 2
               ? (canRebuild ? "rgba(220,120,50,0.85)" : "rgba(180,50,50,0.6)")
@@ -132,6 +136,8 @@ const NuclearReactorSectionInner = ({ InfoSection }: { InfoSection: any }) => {
   const visible = useValue(panelVisible$);
   const reactors = useValue(reactorsData$);
   const [collapsed, setCollapsed] = useGlobalCollapsed();
+  const { translate } = useLocalization();
+  const t = (key: string, fallback: string): string => translate(key, fallback) ?? fallback;
 
   if (!visible || !InfoSection || !reactors) return null;
 
@@ -153,7 +159,7 @@ const NuclearReactorSectionInner = ({ InfoSection }: { InfoSection: any }) => {
           fontSize: "12rem",
           textTransform: "uppercase",
         }}>
-          Nuclear Reactor
+          {t("NuclearReactorSystem.Panel.TITLE", "Nuclear Reactor")}
         </span>
         <span style={{
           fontSize: "12rem",
@@ -166,7 +172,7 @@ const NuclearReactorSectionInner = ({ InfoSection }: { InfoSection: any }) => {
 
       {!collapsed && (
         <div style={{ display: "flex", gap: "8rem" }}>
-          {reactors.map((r) => <ReactorCard key={r.index} reactor={r} />)}
+          {reactors.map((r) => <ReactorCard key={r.index} reactor={r} t={t} />)}
         </div>
       )}
     </InfoSection>

@@ -1,15 +1,32 @@
 Structure du dossier
-Le numéro de série du volume est 000000CC 329E:04C4
+Le numéro de série du volume est 000000C8 329E:04C4
 C:.
+|   .gitattributes
+|   .gitignore
 |   arborescence.txt
+|   LICENSE.txt
 |   LocaleEN.cs
 |   Mod.cs
 |   NuclearReactorSystem.csproj
+|   NuclearReactorSystem.csproj.user
 |   NuclearReactorSystem.slnx
 |   Setting.cs
 |   
 +---bin
-|   \---Debug
+|   +---Debug
+|   |   \---net48
+|   |       |   NuclearReactorSystem.dll
+|   |       |   NuclearReactorSystem.pdb
+|   |       |   NuclearReactorSystem_linux_x86_64.so
+|   |       |   NuclearReactorSystem_mac_x86_64.bundle
+|   |       |   NuclearReactorSystem_win_x86_64.dll
+|   |       |   NuclearReactorSystem_win_x86_64.pdb
+|   |       |   
+|   |       \---lang
+|   |               en-US.json
+|   |               fr-FR.json
+|   |               
+|   \---Release
 |       \---net48
 |               NuclearReactorSystem.dll
 |               NuclearReactorSystem.pdb
@@ -21,6 +38,10 @@ C:.
 +---Components
 |       NuclearPlantData.cs
 |       ReactorState.cs
+|       
++---lang
+|       en-US.json
+|       fr-FR.json
 |       
 +---Library
 |       ilpp.pid
@@ -6498,7 +6519,21 @@ C:.
 |   |   project.assets.json
 |   |   project.nuget.cache
 |   |   
-|   \---Debug
+|   +---Debug
+|   |   \---net48
+|   |           .NETFramework,Version=v4.8.AssemblyAttributes.cs
+|   |           NuclearReactorSystem.AssemblyInfo.cs
+|   |           NuclearReactorSystem.AssemblyInfoInputs.cache
+|   |           NuclearReactorSystem.assets.cache
+|   |           NuclearReactorSystem.csproj.AssemblyReference.cache
+|   |           NuclearReactorSystem.csproj.CoreCompileInputs.cache
+|   |           NuclearReactorSystem.csproj.FileListAbsolute.txt
+|   |           NuclearReactorSystem.dll
+|   |           NuclearReactorSystem.GeneratedMSBuildEditorConfig.editorconfig
+|   |           NuclearReactorSystem.pdb
+|   |           NuclearReactorSystem.sourcelink.json
+|   |           
+|   \---Release
 |       \---net48
 |               .NETFramework,Version=v4.8.AssemblyAttributes.cs
 |               NuclearReactorSystem.AssemblyInfo.cs
@@ -6510,13 +6545,20 @@ C:.
 |               NuclearReactorSystem.dll
 |               NuclearReactorSystem.GeneratedMSBuildEditorConfig.editorconfig
 |               NuclearReactorSystem.pdb
+|               NuclearReactorSystem.sourcelink.json
+|               PublishOutputs.365e6475e4.txt
 |               
 +---Properties
+|   |   présentation.docx
 |   |   PublishConfiguration.xml
+|   |   screenshot_1.png
+|   |   screenshot_2.png
+|   |   screenshot_3.png
 |   |   Thumbnail.png
 |   |   
 |   \---PublishProfiles
 |           PublishNewMod.pubxml
+|           PublishNewMod.pubxml.user
 |           PublishNewVersion.pubxml
 |           UpdatePublishedConfiguration.pubxml
 |           

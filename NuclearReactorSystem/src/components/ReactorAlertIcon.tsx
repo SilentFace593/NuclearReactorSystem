@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useValue, bindValue } from "cs2/api";
+import { useLocalization } from "cs2/l10n";
 import nuclearIcon from "./NuclearSymbol.png";
 
 const alertActive$ = bindValue<boolean>("nuclearReactor", "alertActive");
@@ -7,6 +8,8 @@ const alertActive$ = bindValue<boolean>("nuclearReactor", "alertActive");
 export const ReactorAlertIcon = () => {
   const active = useValue(alertActive$);
   const [hovered, setHovered] = useState(false);
+  const { translate } = useLocalization();
+  const t = (key: string, fallback: string): string => translate(key, fallback) ?? fallback;
 
   if (!active) return null;
 
@@ -30,7 +33,7 @@ export const ReactorAlertIcon = () => {
   >
     <img
       src={nuclearIcon}
-      alt="Alerte réacteur nucléaire"
+      alt={t("NuclearReactorSystem.Alert.ICON_ALT", "Nuclear reactor alert")}
       style={{ width: "35rem", height: "35rem" }}
     />
   </div>
@@ -52,7 +55,7 @@ export const ReactorAlertIcon = () => {
         zIndex: 10000,
       }}
     >
-      A nuclear reactor is critical (≤10% efficiency)
+      {t("NuclearReactorSystem.Alert.ICON_TOOLTIP", "A nuclear reactor is critical (≤10% efficiency)")}
     </div>
   )}
 </div>

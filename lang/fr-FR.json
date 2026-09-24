@@ -1,0 +1,14 @@
+{
+  "Options.SECTION[NuclearReactorSystem.Main]": "Paramètres du Réacteur",
+
+  "Options.OPTION[NuclearReactorSystem.Setting.RenovationTimeSeconds]": "Durée de rénovation (secondes)",
+  "Options.OPTION_DESC[NuclearReactorSystem.Setting.RenovationTimeSeconds]": "Temps nécessaire en secondes pour rénover entièrement le réacteur.",
+
+  "Options.OPTION[NuclearReactorSystem.Setting.RebuildCost]": "Coût de reconstruction (€)",
+  "Options.OPTION_DESC[NuclearReactorSystem.Setting.RebuildCost]": "Coût financier pour relancer la rénovation du réacteur.",
+
+  "Options.OPTION[NuclearReactorSystem.Setting.WearRatePerMinute]": "Taux d'usure par minute (%)",
+  "Options.OPTION_DESC[NuclearReactorSystem.Setting.WearRatePerMinute]": "Pourcentage de dégradation de l'efficacité du réacteur par minute.",
+
+  "NuclearReactorSystem.UI.ReactorCriticalAlert": "Un réacteur nucléaire est en état critique (<=10% d'efficacité) !"
+}
