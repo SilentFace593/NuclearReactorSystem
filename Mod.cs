@@ -3,7 +3,6 @@ using Colossal.Logging;
 using Game;
 using Game.Modding;
 using Game.SceneFlow;
-using static Game.UI.Menu.AssetUploadPanelUISystem;
 
 namespace NuclearReactorSystem
 {
@@ -24,23 +23,21 @@ namespace NuclearReactorSystem
                 log.Info($"Current mod asset at {asset.path}");
 
             m_Setting = new Setting(this);
+
+            // Charger AVANT d'enregistrer dans l'UI des options
+            AssetDatabase.global.LoadSettings(nameof(NuclearReactorSystem), m_Setting, new Setting(this));
+
+            log.Info($"[SETTINGS] Chargé : Wear={m_Setting.WearRatePerMinute}, Cost={m_Setting.RebuildCost}, Renov={m_Setting.RenovationTimeSeconds}");
+
             m_Setting.RegisterInOptionsUI();
             GameManager.instance.localizationManager.AddSource("en-US", new LocaleEN(m_Setting));
             GameManager.instance.localizationManager.AddSource("fr-FR", new LocaleFR(m_Setting));
 
-            AssetDatabase.global.LoadSettings(nameof(NuclearReactorSystem), m_Setting, new Setting(this));
-
-            // Simulation : dégradation / rénovation, tourne en continu pendant la partie
             updateSystem.UpdateAt<NuclearReactorSimulationSystem>(SystemUpdatePhase.GameSimulation);
             updateSystem.UpdateAt<NuclearReactorUISystem>(SystemUpdatePhase.UIUpdate);
 
-            // Sauvegarde : le buffer ReactorState est sérialisé automatiquement avec l'entité,
-            // mais le système doit être enregistré pour être présent au (dé)chargement
             updateSystem.UpdateAt<NuclearReactorSimulationSystem>(SystemUpdatePhase.Serialize);
             updateSystem.UpdateAt<NuclearReactorSimulationSystem>(SystemUpdatePhase.Deserialize);
-
-            // Init du buffer sur les centrales nucléaires (nouvelle partie ou mod ajouté à une save existante)
-
         }
 
         public void OnDispose()
@@ -49,6 +46,8 @@ namespace NuclearReactorSystem
             Instance = null;
             if (m_Setting != null)
             {
+                // Force l'écriture sur disque avant de quitter
+                m_Setting.ApplyAndSave();
                 m_Setting.UnregisterInOptionsUI();
                 m_Setting = null;
             }
